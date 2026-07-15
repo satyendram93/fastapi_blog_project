@@ -10,7 +10,7 @@ from schemas import BlogCreate, BlogResponse, BlogUpdate
 router = APIRouter(prefix="/blogs", tags=["blogs"])
 
 
-@router.get("/", response_model=List[BlogResponse])
+@router.get("/", response_model=List[BlogResponse], status_code=status.HTTP_200_OK)
 def read_blogs(skip: int = 0, limit: int = 100, db: Session = Depends(get_db)):
     return get_blogs(db=db, skip=skip, limit=limit)
 
@@ -20,7 +20,7 @@ def create_blog_endpoint(blog: BlogCreate, db: Session = Depends(get_db)):
     return create_blog(db=db, blog=blog)
 
 
-@router.get("/{blog_id}", response_model=BlogResponse)
+@router.get("/{blog_id}", response_model=BlogResponse, status_code=status.HTTP_200_OK)
 def read_blog(blog_id: int, db: Session = Depends(get_db)):
     db_blog = get_blog(db=db, blog_id=blog_id)
     if db_blog is None:
@@ -28,7 +28,7 @@ def read_blog(blog_id: int, db: Session = Depends(get_db)):
     return db_blog
 
 
-@router.put("/{blog_id}", response_model=BlogResponse)
+@router.put("/{blog_id}", response_model=BlogResponse, status_code=status.HTTP_200_OK)
 def update_blog_endpoint(blog_id: int, blog: BlogUpdate, db: Session = Depends(get_db)):
     db_blog = get_blog(db=db, blog_id=blog_id)
     if db_blog is None:
