@@ -6,15 +6,18 @@ from sqlalchemy.orm import declarative_base, sessionmaker
 
 load_dotenv()
 
-DB_NAME = os.getenv("DB_NAME", "fastapi_blog_db")
-DB_USER = os.getenv("DB_USER", "postgre")
-DB_PASSWORD = os.getenv("DB_PASSWORD", "pass1234")
-DB_HOST = os.getenv("DB_HOST", "localhost")
+DB_NAME = os.getenv("DB_NAME")
+DB_USER = os.getenv("DB_USER")
+DB_PASSWORD = os.getenv("DB_PASSWORD")
 DB_PORT = os.getenv("DB_PORT", "5432")
+
+DB_HOST = os.getenv("DB_HOST")
+if not DB_HOST:
+    DB_HOST = "db" if os.path.exists("/.dockerenv") else "localhost"
 
 DATABASE_URL = f"postgresql://{DB_USER}:{DB_PASSWORD}@{DB_HOST}:{DB_PORT}/{DB_NAME}"
 
-engine = create_engine(DATABASE_URL)
+engine = create_engine(DATABASE_URL, pool_pre_ping=True)
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 Base = declarative_base()
 
