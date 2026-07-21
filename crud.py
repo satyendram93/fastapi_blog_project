@@ -25,7 +25,7 @@ def update_blog(db: Session, db_blog: Blog, blog: BlogUpdate):
         db_blog.title = blog.title
     if blog.description is not None:
         db_blog.description = blog.description
-
+    
     db.commit()
     db.refresh(db_blog)
     return db_blog

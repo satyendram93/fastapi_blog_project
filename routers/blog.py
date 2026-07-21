@@ -15,7 +15,7 @@ def read_blogs(skip: int = 0, limit: int = 100, db: Session = Depends(get_db)):
     return get_blogs(db=db, skip=skip, limit=limit)
 
 
-@router.post("/", response_model=BlogResponse, status_code=status.HTTP_201_CREATED)
+@router.post("/create", response_model=BlogResponse, status_code=status.HTTP_201_CREATED)
 def create_blog_endpoint(blog: BlogCreate, db: Session = Depends(get_db)):
     return create_blog(db=db, blog=blog)
 
@@ -28,7 +28,7 @@ def read_blog(blog_id: int, db: Session = Depends(get_db)):
     return db_blog
 
 
-@router.put("/{blog_id}", response_model=BlogResponse, status_code=status.HTTP_200_OK)
+@router.put("/update/{blog_id}", response_model=BlogResponse, status_code=status.HTTP_200_OK)
 def update_blog_endpoint(blog_id: int, blog: BlogUpdate, db: Session = Depends(get_db)):
     db_blog = get_blog(db=db, blog_id=blog_id)
     if db_blog is None:
@@ -36,7 +36,7 @@ def update_blog_endpoint(blog_id: int, blog: BlogUpdate, db: Session = Depends(g
     return update_blog(db=db, db_blog=db_blog, blog=blog)
 
 
-@router.delete("/{blog_id}", status_code=status.HTTP_204_NO_CONTENT)
+@router.delete("/delete/{blog_id}", status_code=status.HTTP_204_NO_CONTENT)
 def delete_blog_endpoint(blog_id: int, db: Session = Depends(get_db)):
     db_blog = get_blog(db=db, blog_id=blog_id)
     if db_blog is None:
