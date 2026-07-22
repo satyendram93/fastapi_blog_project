@@ -68,3 +68,56 @@ POSTGRES_PASSWORD=your_db_password
 ```
 
 > If you run the app locally while also running the Docker PostgreSQL container, make sure you understand which database instance you want to connect to.
+
+## Alembic migrations
+
+This project uses Alembic for schema migrations.
+
+### Install
+
+```powershell
+pip install -r requirements.txt
+```
+
+### Run migrations
+
+```powershell
+alembic upgrade head
+```
+
+### Create a new migration
+
+When you change models, run:
+
+```powershell
+alembic revision --autogenerate -m "describe change"
+```
+
+Then apply it with:
+
+```powershell
+alembic upgrade head
+```
+
+### Helper script
+
+Use the helper script from the project root:
+
+```powershell
+./migrate.ps1 upgrade head
+./migrate.ps1 revision "add image field to blog"
+./migrate.ps1 downgrade -1
+```
+
+Or on macOS/Linux:
+
+```bash
+./migrate.sh upgrade head
+./migrate.sh revision "add image field to blog"
+./migrate.sh downgrade -1
+```
+
+### Notes
+
+- `Base.metadata.create_all()` only creates missing tables and does not change existing columns.
+- Use Alembic to keep the database schema aligned with SQLAlchemy models.
