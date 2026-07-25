@@ -13,7 +13,7 @@ def get_blogs(db: Session, skip: int = 0, limit: int = 100):
 
 
 def create_blog(db: Session, blog: BlogCreate):
-    db_blog = Blog(title=blog.title, description=blog.description)
+    db_blog = Blog(title=blog.title, description=blog.description, image=blog.image)
     db.add(db_blog)
     db.commit()
     db.refresh(db_blog)
@@ -25,6 +25,8 @@ def update_blog(db: Session, db_blog: Blog, blog: BlogUpdate):
         db_blog.title = blog.title
     if blog.description is not None:
         db_blog.description = blog.description
+    if blog.image is not None:
+        db_blog.image = blog.image
     
     db.commit()
     db.refresh(db_blog)

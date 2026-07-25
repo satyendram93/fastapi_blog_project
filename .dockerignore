@@ -7,4 +7,7 @@ venv/
 .git/
 .gitignore
 .env
+uploads/
 *.log
+migrate.sh
+migrate.ps1
