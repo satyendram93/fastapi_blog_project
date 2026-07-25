@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Docker entrypoint for the FastAPI app
 set -e
 
 python -m alembic upgrade head

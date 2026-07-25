@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Helper script for running Alembic migrations
 
 ACTION="upgrade"
 TARGET="head"
